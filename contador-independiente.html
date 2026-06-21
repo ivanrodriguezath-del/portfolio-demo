@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lic. Daniel Suárez — Contador Público</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b2a;
+      --navy2:      #112236;
+      --navy3:      #162d45;
+      --navy-light: #1e3a52;
+      --accent:     #2e6da4;
+      --accent2:    #3d82be;
+      --accent-pale:#e8f1f9;
+      --gold:       #b8963e;
+      --gold-light: #d4af5a;
+      --text:       #e4ecf4;
+      --text2:      #a8bdd0;
+      --muted:      #6a8da8;
+      --border:     #1e3652;
+      --border2:    #264a6b;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'Source Sans 3', system-ui, sans-serif;
+      --white:      #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      height: 70px;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+
+    .nav-title-small {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 3px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent2) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 52px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Signature: diagonal institutional band */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 48%;
+      height: 100%;
+      background: var(--navy2);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(46,109,164,0.15);
+      border: 1px solid rgba(46,109,164,0.35);
+      padding: 7px 16px;
+      border-radius: 3px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent2);
+    }
+
+    .hero-badge-text {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4.5vw, 60px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    h1 .name-highlight {
+      display: block;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text2);
+      max-width: 440px;
+      line-height: 1.85;
+      margin-bottom: 40px;
+    }
+
+    .hero-creds {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text2);
+    }
+
+    .cred-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(46,109,164,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 13px 30px;
+      border: none;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text2);
+      padding: 12px 28px;
+      border: 1px solid var(--border2);
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: var(--navy3);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .profile-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--navy-light);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 20px;
+    }
+
+    .profile-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    .profile-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+
+    .profile-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .profile-stat:last-child { border-bottom: none; }
+
+    .profile-stat-label { color: var(--muted); }
+    .profile-stat-value { color: var(--text); font-weight: 500; }
+
+    .profile-avail {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #5cb88a;
+    }
+
+    .avail-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #5cb88a;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .trust-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 100px;
+    }
+
+    .trust-sep {
+      width: 1px;
+      height: 40px;
+      background: var(--border2);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 90px 52px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 500;
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.5vw, 42px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .section-body {
+      color: var(--text2);
+      max-width: 500px;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--navy2); }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .services-intro p { margin-bottom: 12px; font-size: 14px; color: var(--text2); line-height: 1.8; }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .srv {
+      background: var(--navy2);
+      padding: 32px 28px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .srv:hover { background: var(--navy3); }
+
+    .srv-icon {
+      font-size: 22px;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .srv-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .srv-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .srv-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(46,109,164,0.15);
+      color: var(--accent2);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    /* ── PROCESO ── */
+    #proceso { background: var(--navy); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: var(--border2);
+      z-index: 0;
+    }
+
+    .step {
+      padding: 0 20px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--navy2);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── PERFIL ── */
+    #perfil { background: var(--navy2); }
+
+    .perfil-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .perfil-bio p {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .perfil-bio p:last-child { margin-bottom: 0; }
+
+    .perfil-bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .forma-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .forma-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .forma-year {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      min-width: 44px;
+    }
+
+    .forma-text {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .forma-text strong {
+      display: block;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    /* ── TESTIMONIOS ── */
+    #testimonios { background: var(--navy); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+
+    .testi-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px 24px;
+    }
+
+    .testi-quote {
+      font-size: 36px;
+      font-family: var(--serif);
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .testi-text {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-initial {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--navy3);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .testi-company {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--navy2); }
+
+    .contacto-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 72px;
+      margin-top: 52px;
+      align-items: start;
+    }
+
+    .contact-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .info-row:first-child { padding-top: 0; }
+
+    .info-icon {
+      font-size: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .contact-note {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: rgba(46,109,164,0.1);
+      border: 1px solid rgba(46,109,164,0.25);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+
+    .form-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--navy);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus { border-color: var(--accent); }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      background: var(--accent);
+      color: var(--white);
+      padding: 14px;
+      border: none;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+
+    .form-submit:hover { background: var(--accent2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f18;
+      border-top: 1px solid var(--border);
+      padding: 36px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--text2);
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text2); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .fade-up.visible { opacity: 1; transform: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero::after { display: none; }
+      .hero-right { justify-content: flex-start; }
+      .services-layout { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .perfil-layout { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contacto-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section, .hero { padding: 72px 20px; }
+      .trust-bar { padding: 24px 20px; }
+      .process-steps { grid-template-columns: 1fr; }
+      .process-steps::before { display: none; }
+      .services-list { grid-template-columns: 1fr; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="nav-name">Daniel Suárez Montiel</div>
+      <div class="nav-title-small">Contador Público · Matrícula CCU 8.412</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Cómo trabajo</a></li>
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#testimonios">Clientes</a></li>
+      <li><a href="#contacto" class="nav-cta">Consulta gratuita</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left fade-up">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">Disponible para nuevos clientes</span>
+      </div>
+      <h1>
+        Asesoría contable<br>
+        <span class="name-highlight">con nombre propio.</span>
+      </h1>
+      <p class="hero-sub">
+        Soy Daniel Suárez, Contador Público matriculado. Trabajo directamente con cada cliente — sin intermediarios, sin asistentes, con la dedicación que su empresa merece.
+      </p>
+      <div class="hero-creds">
+        <div class="cred-item">
+          <div class="cred-icon">🎓</div>
+          Egresado de la Facultad de Ciencias Económicas, UDELAR
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">📋</div>
+          Inscripto en el Colegio de Contadores del Uruguay
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">📍</div>
+          Atención presencial y remota — todo Uruguay
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Solicitar consulta</a>
+        <a href="#servicios" class="btn-outline">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-right fade-up">
+      <div class="profile-card">
+        <div class="profile-avatar">DS</div>
+        <div class="profile-name">Lic. Daniel Suárez</div>
+        <div class="profile-role">Contador Público Independiente</div>
+        <div class="profile-divider"></div>
+        <div class="profile-stat">
+          <span class="profile-stat-label">Experiencia</span>
+          <span class="profile-stat-value">14 años</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-label">Clientes activos</span>
+          <span class="profile-stat-value">62 empresas</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-label">Especialidad</span>
+          <span class="profile-stat-value">PyMEs · DGI · BPS</span>
+        </div>
+        <div class="profile-stat">
+          <span class="profile-stat-label">Respuesta</span>
+          <span class="profile-stat-value">En menos de 24 hs</span>
+        </div>
+        <div class="profile-avail">
+          <div class="avail-dot"></div>
+          Aceptando nuevos clientes
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div>
+        <div class="trust-num">14</div>
+        <div class="trust-label">años de ejercicio profesional</div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div>
+        <div class="trust-num">62</div>
+        <div class="trust-label">empresas asesoradas hoy</div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div>
+        <div class="trust-num">98%</div>
+        <div class="trust-label">clientes que renuevan cada año</div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div>
+        <div class="trust-num">0</div>
+        <div class="trust-label">multas por incumplimiento en mi cartera</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="fade-up">
+      <div class="section-tag">Lo que ofrezco</div>
+      <h2 class="section-title">Servicios contables y tributarios</h2>
+      <p class="section-body">Atención directa y personalizada en todas las áreas contables que su empresa necesita, con conocimiento actualizado de la normativa uruguaya vigente.</p>
+    </div>
+    <div class="services-layout">
+      <div class="services-intro fade-up">
+        <p>Trabajo principalmente con <strong>pequeñas y medianas empresas</strong>, emprendedores y profesionales independientes que necesitan un contador de confianza, sin las estructuras costosas de un estudio grande.</p>
+        <p>Cada cliente tiene asignado un plan mensual que cubre sus necesidades reales, sin pagar por servicios que no usa.</p>
+        <a href="#contacto" class="btn-outline" style="margin-top: 20px; display: inline-block;">Consultar aranceles</a>
+      </div>
+      <div class="services-list fade-up">
+        <div class="srv">
+          <div class="srv-icon">📊</div>
+          <div class="srv-name">Contabilidad mensual</div>
+          <p class="srv-desc">Registro de operaciones, cierre mensual y estados contables. Libro diario y mayor actualizados.</p>
+          <span class="srv-tag">Obligatorio DGI</span>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">🧾</div>
+          <div class="srv-name">Liquidaciones impositivas</div>
+          <p class="srv-desc">IRAE, IVA, IRPF, IRNR, IP. Presentación mensual y anual ante la DGI en tiempo y forma.</p>
+          <span class="srv-tag">DGI · BPS</span>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">👥</div>
+          <div class="srv-name">Sueldos y jornales</div>
+          <p class="srv-desc">Liquidación mensual, aportes BPS, FONASA, aguinaldo, licencia y sueldo vacacional.</p>
+          <span class="srv-tag">MTSS · BPS</span>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">🏢</div>
+          <div class="srv-name">Trámites empresariales</div>
+          <p class="srv-desc">Constitución de sociedades, inscripciones en DGI, BPS, Registro de Comercio y Auditoría Interna.</p>
+          <span class="srv-tag">Constitución</span>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">📈</div>
+          <div class="srv-name">Asesoría tributaria</div>
+          <p class="srv-desc">Planificación fiscal, consultas puntuales, análisis de regímenes especiales y beneficios aplicables.</p>
+          <span class="srv-tag">Consultoría</span>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">🔍</div>
+          <div class="srv-name">Certificaciones</div>
+          <p class="srv-desc">Informes de ingresos, balances certificados, constancias contables para licitaciones y créditos bancarios.</p>
+          <span class="srv-tag">Informes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="fade-up">
+      <div class="section-tag">Cómo trabajo</div>
+      <h2 class="section-title">Un proceso claro desde el primer día</h2>
+      <p class="section-body">Sin burocracia ni demoras. Desde la primera consulta hasta la entrega de informes, el proceso es directo y transparente.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <div class="step-title">Primera consulta</div>
+        <p class="step-desc">Reunión gratuita para entender su situación, necesidades y volumen de operaciones. Sin compromiso.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <div class="step-title">Propuesta a medida</div>
+        <p class="step-desc">Le envío un plan con los servicios necesarios y el honorario mensual claro, sin costos ocultos.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <div class="step-title">Onboarding ordenado</div>
+        <p class="step-desc">Solicito documentación, accesos y datos del período anterior. Me encargo de la transición desde el contador anterior si aplica.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">4</div>
+        <div class="step-title">Trabajo continuo</div>
+        <p class="step-desc">Reportes mensuales, alertas de vencimientos y canal de consultas directo. Usted se concentra en su negocio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <div class="section-tag fade-up">Quién soy</div>
+    <h2 class="section-title fade-up">Trayectoria profesional</h2>
+    <div class="perfil-layout">
+      <div class="perfil-bio fade-up">
+        <p>Soy Contador Público egresado de la <strong>Facultad de Ciencias Económicas y de Administración de la Universidad de la República</strong>, con más de 14 años de ejercicio profesional independiente en Montevideo.</p>
+        <p>Comencé mi carrera en el área contable de una empresa importadora, lo que me dio una visión integral del negocio antes de establecerme como profesional independiente en 2012. Desde entonces trabajo exclusivamente con <strong>pequeñas y medianas empresas</strong> en sectores como comercio, servicios, construcción y gastronomía.</p>
+        <p>Mi diferencial es simple: <strong>usted siempre habla conmigo</strong>. No con un asistente, no con un administrativo. Cada consulta, cada vencimiento y cada decisión fiscal pasa por mis manos.</p>
+      </div>
+      <div class="forma-items fade-up">
+        <div class="forma-item">
+          <div class="forma-year">2010</div>
+          <div class="forma-text">
+            <strong>Contador Público — UDELAR</strong>
+            Facultad de Ciencias Económicas y de Administración. Montevideo.
+          </div>
+        </div>
+        <div class="forma-item">
+          <div class="forma-year">2012</div>
+          <div class="forma-text">
+            <strong>Inicio actividad independiente</strong>
+            Inscripción en DGI como profesional liberal. Primeros clientes PyME en Montevideo.
+          </div>
+        </div>
+        <div class="forma-item">
+          <div class="forma-year">2016</div>
+          <div class="forma-text">
+            <strong>Especialización en tributación internacional</strong>
+            Curso de posgrado — Colegio de Contadores del Uruguay.
+          </div>
+        </div>
+        <div class="forma-item">
+          <div class="forma-year">2020</div>
+          <div class="forma-text">
+            <strong>Certificación en gestión digital contable</strong>
+            Implementación de sistemas ERP y facturación electrónica para clientes.
+          </div>
+        </div>
+        <div class="forma-item">
+          <div class="forma-year">Hoy</div>
+          <div class="forma-text">
+            <strong>62 empresas activas</strong>
+            Cartera consolidada en sectores comercial, gastronómico, tecnológico y de servicios profesionales.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="fade-up">
+      <div class="section-tag">Lo que dicen mis clientes</div>
+      <h2 class="section-title">Confianza que se construye con resultados</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Daniel nos ordenó desde cero cuando abrimos el restaurante. Nunca tuvimos un problema con la DGI y siempre supimos exactamente qué teníamos que pagar y cuándo.</p>
+        <div class="testi-author">
+          <div class="testi-initial">MR</div>
+          <div>
+            <div class="testi-name">Marcelo Rossi</div>
+            <div class="testi-company">La Trattoria del Puerto — Montevideo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Lo que más valoro es que siempre contesto el teléfono yo y lo atiende él. En ocho años nunca hubo ningún intermediario. Eso para una empresa chica como la nuestra vale oro.</p>
+        <div class="testi-author">
+          <div class="testi-initial">LP</div>
+          <div>
+            <div class="testi-name">Laura Pereyra</div>
+            <div class="testi-company">Pereyra Distribuciones S.R.L.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Cuando decidí formalizarme como profesional independiente, Daniel me guió en todo el proceso. En dos semanas estaba todo en regla y con los costos optimizados.</p>
+        <div class="testi-author">
+          <div class="testi-initial">GA</div>
+          <div>
+            <div class="testi-name">Gustavo Alonso</div>
+            <div class="testi-company">Diseñador gráfico independiente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="fade-up">
+      <div class="section-tag">Hablemos</div>
+      <h2 class="section-title">Consulta inicial sin costo</h2>
+      <p class="section-body">Conteme brevemente su situación y le respondo en menos de 24 horas con un diagnóstico honesto.</p>
+    </div>
+    <div class="contacto-layout">
+      <div class="contact-info-block fade-up">
+        <div class="info-row">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">WhatsApp</div>
+            <div class="info-val">+598 99 234 567</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">Correo electrónico</div>
+            <div class="info-val">daniel@suarezconta.com.uy</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Ubicación</div>
+            <div class="info-val">Pocitos, Montevideo<br><span style="font-size:13px;color:var(--muted)">Reuniones presenciales o por videollamada</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Horario</div>
+            <div class="info-val">Lunes a viernes, 9:00 – 18:30</div>
+          </div>
+        </div>
+        <div class="contact-note">
+          💡 <strong>Primera consulta gratuita.</strong> Si ya tiene un contador y quiere evaluar el cambio, también puedo hacer un análisis de situación sin compromiso. Todo lo que conversamos es estrictamente confidencial.
+        </div>
+      </div>
+      <div class="fade-up">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="nombre">Nombre</label>
+              <input class="form-input" type="text" id="nombre" placeholder="Juan Pérez" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tel">Teléfono</label>
+              <input class="form-input" type="tel" id="tel" placeholder="+598 99 000 000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Correo electrónico</label>
+            <input class="form-input" type="email" id="email" placeholder="juan@miempresa.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tipo">¿Qué tipo de empresa tiene?</label>
+            <select class="form-select" id="tipo">
+              <option value="">Seleccionar...</option>
+              <option>Empresa unipersonal</option>
+              <option>Sociedad (S.R.L. / S.A.)</option>
+              <option>Profesional independiente</option>
+              <option>Emprendimiento nuevo</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="servicio">¿Qué necesita?</label>
+            <select class="form-select" id="servicio">
+              <option value="">Seleccionar...</option>
+              <option>Contabilidad mensual</option>
+              <option>Liquidaciones impositivas</option>
+              <option>Sueldos y jornales</option>
+              <option>Trámites de constitución</option>
+              <option>Certificaciones / informes</option>
+              <option>No sé, necesito asesoramiento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mensaje">Cuénteme su situación</label>
+            <textarea class="form-textarea" id="mensaje" placeholder="Describe brevemente tu empresa, actividad y lo que necesitás..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Daniel Suárez Montiel — <span>Contador Público</span></div>
+    <div class="footer-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-copy">© 2024 · Matrícula CCU 8.412 · Montevideo, Uruguay</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 90);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Mensaje enviado — te respondo en menos de 24 hs';
+      btn.style.background = '#1e5c3a';
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
