@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moda Store — Panel de Gestión</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f4f0;
+      --bg2:      #ffffff;
+      --bg3:      #edecea;
+      --text:     #1a1a1a;
+      --text2:    #6b6b6b;
+      --text3:    #9b9b9b;
+      --border:   #e2e0db;
+      --accent:   #c9773a;
+      --accent2:  #e8956a;
+      --green:    #2d7a4f;
+      --green-bg: #e8f5ee;
+      --red:      #c0392b;
+      --red-bg:   #fdecea;
+      --blue:     #2563a8;
+      --blue-bg:  #e8f0fb;
+      --purple:   #6d3fa0;
+      --purple-bg:#f0eaf8;
+      --sans:     'Inter', system-ui, sans-serif;
+    }
+
+    html { font-size: 14px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 220px;
+      background: var(--text);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      padding: 8px 8px 6px;
+      margin-top: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item.active { background: var(--accent); color: #fff; }
+
+    .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .user-name { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; }
+    .user-role { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .period-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--sans);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .topbar-date {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    .content {
+      padding: 24px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* ── KPI CARDS ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text3);
+      font-weight: 500;
+    }
+
+    .kpi-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-red   { background: var(--red-bg);   color: var(--red);   }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .kpi-bar {
+      margin-top: 14px;
+      height: 4px;
+      background: var(--bg3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* ── CHARTS ROW ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 200px;
+    }
+
+    /* ── BOTTOM ROW ── */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── PRODUCTS TABLE ── */
+    .product-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-row:last-child { border-bottom: none; }
+
+    .product-rank {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text3);
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .product-color {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+
+    .product-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .product-sales {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .product-amount {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .product-units {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    /* ── STOCK TABLE ── */
+    .stock-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stock-item:last-child { border-bottom: none; }
+
+    .stock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .stock-name { font-size: 12px; font-weight: 500; color: var(--text); }
+
+    .stock-qty {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .qty-ok   { color: var(--green); }
+    .qty-low  { color: var(--accent); }
+    .qty-out  { color: var(--red); }
+
+    .stock-bar-bg {
+      height: 5px;
+      background: var(--bg3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .stock-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+
+    /* ── PEDIDOS RECIENTES ── */
+    .order-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-row:last-child { border-bottom: none; }
+
+    .order-id {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      width: 52px;
+      flex-shrink: 0;
+    }
+
+    .order-customer {
+      flex: 1;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .order-amount {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .order-status {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    .status-entregado  { background: var(--green-bg);  color: var(--green); }
+    .status-enviado    { background: var(--blue-bg);   color: var(--blue); }
+    .status-preparando { background: #fff8e8;          color: #92600a; }
+    .status-cancelado  { background: var(--red-bg);    color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .bottom-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .charts-row { grid-template-columns: 1fr; }
+      .bottom-row { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-name">Moda Store</div>
+      <div class="logo-sub">Panel de gestión</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <div class="nav-item active"><span class="nav-icon">▦</span> Resumen</div>
+      <div class="nav-item"><span class="nav-icon">📦</span> Pedidos</div>
+      <div class="nav-item"><span class="nav-icon">👕</span> Productos</div>
+      <div class="nav-item"><span class="nav-icon">👥</span> Clientes</div>
+      <div class="nav-section-label">Análisis</div>
+      <div class="nav-item"><span class="nav-icon">📈</span> Ventas</div>
+      <div class="nav-item"><span class="nav-icon">🏷️</span> Categorías</div>
+      <div class="nav-item"><span class="nav-icon">📊</span> Marketing</div>
+      <div class="nav-section-label">Tienda</div>
+      <div class="nav-item"><span class="nav-icon">🗃️</span> Inventario</div>
+      <div class="nav-item"><span class="nav-icon">⚙️</span> Configuración</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="user-avatar">MS</div>
+        <div>
+          <div class="user-name">María Suárez</div>
+          <div class="user-role">Administradora</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Resumen general</div>
+      <div class="topbar-right">
+        <select class="period-select" onchange="updatePeriod(this.value)">
+          <option value="mes">Este mes</option>
+          <option value="semana">Esta semana</option>
+          <option value="trimestre">Este trimestre</option>
+          <option value="anio">Este año</option>
+        </select>
+        <div class="topbar-date" id="current-date"></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-label">Ventas totales</div>
+            <span class="kpi-badge badge-green">↑ 18%</span>
+          </div>
+          <div class="kpi-value" id="kpi-ventas">$284.500</div>
+          <div class="kpi-sub">vs $241.100 mes anterior</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:72%; background:#c9773a"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-label">Pedidos</div>
+            <span class="kpi-badge badge-green">↑ 12%</span>
+          </div>
+          <div class="kpi-value" id="kpi-pedidos">347</div>
+          <div class="kpi-sub">vs 309 mes anterior</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:58%; background:#2563a8"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-label">Ticket promedio</div>
+            <span class="kpi-badge badge-green">↑ 5%</span>
+          </div>
+          <div class="kpi-value" id="kpi-ticket">$820</div>
+          <div class="kpi-sub">vs $780 mes anterior</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:45%; background:#6d3fa0"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-label">Devoluciones</div>
+            <span class="kpi-badge badge-red">↑ 3%</span>
+          </div>
+          <div class="kpi-value" id="kpi-devoluciones">24</div>
+          <div class="kpi-sub">6.9% del total de pedidos</div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:7%; background:#c0392b"></div></div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ventas por día</div>
+              <div class="card-sub">Últimos 30 días</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ventas por categoría</div>
+              <div class="card-sub">Distribución del mes</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+
+        <!-- Productos más vendidos -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Productos más vendidos</div>
+              <div class="card-sub">Este mes</div>
+            </div>
+          </div>
+          <div>
+            <div class="product-row">
+              <div class="product-rank">1</div>
+              <div class="product-color" style="background:#fdecea">👗</div>
+              <div class="product-info">
+                <div class="product-name">Vestido floral manga larga</div>
+                <div class="product-cat">Vestidos</div>
+              </div>
+              <div class="product-sales">
+                <div class="product-amount">$38.400</div>
+                <div class="product-units">48 uds</div>
+              </div>
+            </div>
+            <div class="product-row">
+              <div class="product-rank">2</div>
+              <div class="product-color" style="background:#e8f0fb">👖</div>
+              <div class="product-info">
+                <div class="product-name">Jean skinny tiro alto</div>
+                <div class="product-cat">Pantalones</div>
+              </div>
+              <div class="product-sales">
+                <div class="product-amount">$31.200</div>
+                <div class="product-units">39 uds</div>
+              </div>
+            </div>
+            <div class="product-row">
+              <div class="product-rank">3</div>
+              <div class="product-color" style="background:#f0eaf8">👚</div>
+              <div class="product-info">
+                <div class="product-name">Remera oversize estampada</div>
+                <div class="product-cat">Tops</div>
+              </div>
+              <div class="product-sales">
+                <div class="product-amount">$24.800</div>
+                <div class="product-units">62 uds</div>
+              </div>
+            </div>
+            <div class="product-row">
+              <div class="product-rank">4</div>
+              <div class="product-color" style="background:#e8f5ee">🧥</div>
+              <div class="product-info">
+                <div class="product-name">Campera de cuero sintético</div>
+                <div class="product-cat">Abrigos</div>
+              </div>
+              <div class="product-sales">
+                <div class="product-amount">$22.100</div>
+                <div class="product-units">17 uds</div>
+              </div>
+            </div>
+            <div class="product-row">
+              <div class="product-rank">5</div>
+              <div class="product-color" style="background:#fff8e8">👟</div>
+              <div class="product-info">
+                <div class="product-name">Zapatillas urbanas blancas</div>
+                <div class="product-cat">Calzado</div>
+              </div>
+              <div class="product-sales">
+                <div class="product-amount">$19.500</div>
+                <div class="product-units">26 uds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stock crítico -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Estado del inventario</div>
+              <div class="card-sub">Productos con movimiento</div>
+            </div>
+          </div>
+          <div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Vestido floral (T. M)</div>
+                <div class="stock-qty qty-low">⚠ 8 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:16%; background:#c9773a"></div></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Jean skinny (T. 38)</div>
+                <div class="stock-qty qty-ok">✓ 34 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:68%; background:#2d7a4f"></div></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Remera oversize (T. S)</div>
+                <div class="stock-qty qty-out">✗ 0 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:0%; background:#c0392b"></div></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Campera cuero (T. L)</div>
+                <div class="stock-qty qty-ok">✓ 12 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:24%; background:#2d7a4f"></div></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Zapatillas blancas (N. 38)</div>
+                <div class="stock-qty qty-low">⚠ 5 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:10%; background:#c9773a"></div></div>
+            </div>
+            <div class="stock-item">
+              <div class="stock-top">
+                <div class="stock-name">Blazer beige (T. M)</div>
+                <div class="stock-qty qty-ok">✓ 21 uds</div>
+              </div>
+              <div class="stock-bar-bg"><div class="stock-bar-fill" style="width:42%; background:#2d7a4f"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pedidos recientes -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Pedidos recientes</div>
+              <div class="card-sub">Últimas 24 horas</div>
+            </div>
+          </div>
+          <div>
+            <div class="order-row">
+              <div class="order-id">#4821</div>
+              <div class="order-customer">Valentina Pérez</div>
+              <div class="order-amount">$2.400</div>
+              <div class="order-status status-entregado">Entregado</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4820</div>
+              <div class="order-customer">Lucía Fernández</div>
+              <div class="order-amount">$1.800</div>
+              <div class="order-status status-enviado">Enviado</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4819</div>
+              <div class="order-customer">Camila Torres</div>
+              <div class="order-amount">$3.200</div>
+              <div class="order-status status-preparando">Preparando</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4818</div>
+              <div class="order-customer">Sofía Martínez</div>
+              <div class="order-amount">$960</div>
+              <div class="order-status status-entregado">Entregado</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4817</div>
+              <div class="order-customer">Ana Rodríguez</div>
+              <div class="order-amount">$1.450</div>
+              <div class="order-status status-cancelado">Cancelado</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4816</div>
+              <div class="order-customer">Florencia López</div>
+              <div class="order-amount">$2.100</div>
+              <div class="order-status status-enviado">Enviado</div>
+            </div>
+            <div class="order-row">
+              <div class="order-id">#4815</div>
+              <div class="order-customer">Martina Gómez</div>
+              <div class="order-amount">$780</div>
+              <div class="order-status status-entregado">Entregado</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Fecha actual
+  const now = new Date();
+  document.getElementById('current-date').textContent =
+    now.toLocaleDateString('es-UY', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  // Datos por período
+  const periodos = {
+    semana: {
+      ventas: '$68.200', pedidos: '82', ticket: '$832', devoluciones: '6',
+      labels: ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
+      data: [8200, 11400, 9800, 13200, 10600, 14800, 7200]
+    },
+    mes: {
+      ventas: '$284.500', pedidos: '347', ticket: '$820', devoluciones: '24',
+      labels: ['1','3','5','7','9','11','13','15','17','19','21','23','25','27','29'],
+      data: [7200,8100,6800,9400,11200,8700,10100,12400,9800,11600,13200,10800,12100,14300,9800]
+    },
+    trimestre: {
+      ventas: '$812.300', pedidos: '1.024', ticket: '$793', devoluciones: '71',
+      labels: ['Ene','Feb','Mar'],
+      data: [241100, 286700, 284500]
+    },
+    anio: {
+      ventas: '$2.840.600', pedidos: '3.812', ticket: '$745', devoluciones: '248',
+      labels: ['E','F','M','A','M','J','J','A','S','O','N','D'],
+      data: [198000,221000,241000,267000,284500,0,0,0,0,0,0,0]
+    }
+  };
+
+  // Gráfico de ventas
+  const salesCtx = document.getElementById('salesChart').getContext('2d');
+  const salesChart = new Chart(salesCtx, {
+    type: 'bar',
+    data: {
+      labels: periodos.mes.labels,
+      datasets: [{
+        data: periodos.mes.data,
+        backgroundColor: 'rgba(201,119,58,0.15)',
+        borderColor: '#c9773a',
+        borderWidth: 2,
+        borderRadius: 4,
+        hoverBackgroundColor: 'rgba(201,119,58,0.3)'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: {
+        callbacks: { label: ctx => ' $' + ctx.raw.toLocaleString('es') }
+      }},
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#9b9b9b' } },
+        y: { grid: { color: '#f0eeea' }, ticks: {
+          font: { size: 11 }, color: '#9b9b9b',
+          callback: v => '$' + (v/1000).toFixed(0) + 'k'
+        }}
+      }
+    }
+  });
+
+  // Gráfico de categorías
+  const catCtx = document.getElementById('categoryChart').getContext('2d');
+  new Chart(catCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Vestidos','Pantalones','Tops','Abrigos','Calzado','Accesorios'],
+      datasets: [{
+        data: [32, 24, 18, 12, 9, 5],
+        backgroundColor: ['#c9773a','#2563a8','#6d3fa0','#2d7a4f','#c0392b','#92600a'],
+        borderWidth: 0,
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '68%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { font: { size: 10 }, color: '#6b6b6b', boxWidth: 10, padding: 8 }
+        },
+        tooltip: {
+          callbacks: { label: ctx => ' ' + ctx.label + ': ' + ctx.raw + '%' }
+        }
+      }
+    }
+  });
+
+  // Actualizar período
+  function updatePeriod(period) {
+    const d = periodos[period];
+    document.getElementById('kpi-ventas').textContent = d.ventas;
+    document.getElementById('kpi-pedidos').textContent = d.pedidos;
+    document.getElementById('kpi-ticket').textContent = d.ticket;
+    document.getElementById('kpi-devoluciones').textContent = d.devoluciones;
+    salesChart.data.labels = d.labels;
+    salesChart.data.datasets[0].data = d.data;
+    salesChart.update();
+  }
+</script>
+</body>
+</html>
